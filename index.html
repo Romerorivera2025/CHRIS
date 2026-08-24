@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inteligencia Artificial y Educación en El Salvador</title>
+
+    <meta name="description"
+          content="La importancia de la Inteligencia Artificial en la educación de El Salvador. Información basada en fuentes oficiales del MINEDUCYT y la legislación salvadoreña.">
+
+    <style>
+
+        /* =========================================================
+           CONFIGURACIÓN GENERAL
+        ========================================================= */
+
+        :root {
+            --azul: #063b72;
+            --azul-2: #0b5cab;
+            --celeste: #1597d4;
+            --verde: #0b8f62;
+            --verde-claro: #19b77c;
+            --blanco: #ffffff;
+            --gris: #f4f7fa;
+            --gris-2: #dce5ed;
+            --texto: #17212b;
+            --sombra: 0 12px 35px rgba(0,0,0,.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--gris);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--celeste);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: .85rem;
+        }
+
+        .section-title h2 {
+            color: var(--azul);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            max-width: 760px;
+            margin: 15px auto 0;
+            color: #607080;
+        }
+
+
+        /* =========================================================
+           ANIMACIONES
+        ========================================================= */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes brillo {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(21,151,212,0);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(21,151,212,.45);
+            }
+        }
+
+        .animar {
+            animation: aparecer 1s ease both;
+        }
+
+
+        /* =========================================================
+           BARRA SUPERIOR
+        ========================================================= */
+
+        .topbar {
+            background: #03294f;
+            color: white;
+            font-size: .9rem;
+            padding: 8px 0;
+        }
+
+        .topbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        /* =========================================================
+           MENÚ
+        ========================================================= */
+
+        header {
+            background: rgba(255,255,255,.97);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,.08);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            color: var(--azul);
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--azul), var(--celeste));
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            animation: brillo 3s infinite;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+        }
+
+        .menu a {
+            padding: 10px 13px;
+            color: #40566b;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .menu a:hover {
+            background: #e9f5fc;
+            color: var(--azul-2);
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: var(--azul);
+            color: white;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 720px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(120deg,
+                rgba(3,41,79,.96),
+                rgba(6,59,114,.90),
+                rgba(11,143,98,.75)),
+                url("https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 2px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+            right: -120px;
+            top: 80px;
+            animation: flotar 5s infinite ease-in-out;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+            animation: aparecer 1s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 7px 15px;
+            border-radius: 50px;
+            margin-bottom: 22px;
+            font-size: .9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 strong {
+            color: #55d6a5;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            color: #e7f1fa;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: #13ad76;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0b8f62;
+            transform: translateY(-3px);
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--azul);
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================================================
+           ESTADÍSTICAS
+        ========================================================= */
+
+        .stats {
+            margin-top: -55px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+        }
+
+        .stat {
+            padding: 35px;
+            text-align: center;
+            border-right: 1px solid var(--gris-2);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--azul-2);
+            font-size: 2.3rem;
+        }
+
+        .stat span {
+            color: #657687;
+        }
+
+
+        /* =========================================================
+           TARJETAS
+        ========================================================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            transition: .35s;
+            border-top: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-9px);
+            border-top-color: var(--celeste);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #e9f6fc;
+            color: var(--azul-2);
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: var(--azul);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #627181;
+        }
+
+
+        /* =========================================================
+           CONTEXTO SALVADOREÑO
+        ========================================================= */
+
+        .contexto {
+            background: white;
+        }
+
+        .contexto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contexto-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+
+        .contexto-img img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .contexto-img:hover img {
+            transform: scale(1.04);
+        }
+
+        .texto-contexto h3 {
+            color: var(--azul);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .texto-contexto p {
+            color: #586a7a;
+            margin-bottom: 18px;
+        }
+
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            margin: 13px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--verde);
+            font-weight: 900;
+        }
+
+
+        /* =========================================================
+           IMPORTANCIA IA
+        ========================================================= */
+
+        .ia-section {
+            background:
+                linear-gradient(135deg,#042f5a,#075f76);
+            color: white;
+        }
+
+        .ia-section .section-title h2 {
+            color: white;
+        }
+
+        .ia-section .section-title p {
+            color: #d6e7f0;
+        }
+
+        .ia-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .ia-item {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.13);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            transition: .3s;
+        }
+
+        .ia-item:hover {
+            background: rgba(255,255,255,.14);
+            transform: translateY(-5px);
+        }
+
+        .ia-item h3 {
+            color: #67e2b1;
+            margin-bottom: 10px;
+        }
+
+        .ia-item p {
+            color: #d9e8f1;
+        }
+
+
+        /* =========================================================
+           MARCO LEGAL
+        ========================================================= */
+
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .legal {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            border-left: 5px solid var(--verde);
+        }
+
+        .legal h3 {
+            color: var(--azul);
+            margin-bottom: 12px;
+        }
+
+        .legal p {
+            color: #627181;
+        }
+
+        .legal a {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--azul-2);
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           VIDEO
+        ========================================================= */
+
+        .video-section {
+            background: #eef5f9;
+        }
+
+        .video-container {
+            max-width: 950px;
+            margin: auto;
+            background: #061f38;
+            padding: 10px;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 520px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .video-caption {
+            text-align: center;
+            color: #657687;
+            margin-top: 18px;
+        }
+
+
+        /* =========================================================
+           USO RESPONSABLE
+        ========================================================= */
+
+        .responsable {
+            background: white;
+        }
+
+        .responsable-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .principio {
+            text-align: center;
+            padding: 30px 20px;
+            border: 1px solid var(--gris-2);
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .principio:hover {
+            border-color: var(--celeste);
+            box-shadow: var(--sombra);
+        }
+
+        .principio .numero {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: var(--azul);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .principio h3 {
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        .principio p {
+            color: #667788;
+            font-size: .95rem;
+        }
+
+
+        /* =========================================================
+           FUENTES
+        ========================================================= */
+
+        .fuentes {
+            background: #f8fafc;
+        }
+
+        .source-list {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .source {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid var(--azul-2);
+            box-shadow: 0 5px 18px rgba(0,0,0,.05);
+        }
+
+        .source h3 {
+            color: var(--azul);
+            font-size: 1.05rem;
+        }
+
+        .source p {
+            color: #68798a;
+            margin: 6px 0;
+        }
+
+        .source a {
+            color: var(--azul-2);
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           LLAMADO FINAL
+        ========================================================= */
+
+        .cta {
+            background: linear-gradient(135deg, var(--azul), var(--verde));
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem,4vw,3.2rem);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 750px;
+            margin: auto auto 25px;
+            color: #e4f3ee;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: #031d36;
+            color: #bdcad5;
+            padding: 45px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: .93rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin: 8px 0;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: .85rem;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media(max-width: 900px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .menu {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: white;
+                display: none;
+                flex-direction: column;
+                padding: 15px;
+                box-shadow: var(--sombra);
+            }
+
+            .menu.activo {
+                display: flex;
+            }
+
+            .stats-grid,
+            .cards,
+            .legal-grid,
+            .responsable-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contexto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ia-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .topbar-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .topbar-content span:last-child {
+                display: none;
+            }
+
+            .stats-grid,
+            .cards,
+            .legal-grid,
+            .responsable-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                border-right: none;
+                border-bottom: 1px solid var(--gris-2);
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            .hero {
+                min-height: 650px;
+            }
+
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+
+            .video-container iframe {
+                height: 280px;
+            }
+
+            .contexto-img img {
+                height: 350px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================================================
+         BARRA SUPERIOR
+    ========================================================== -->
+
+    <div class="topbar">
+        <div class="container topbar-content">
+            <span>🇸🇻 Educación, Ciencia y Tecnología — El Salvador</span>
+            <span>Transformación digital para el aprendizaje</span>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         MENÚ PRINCIPAL
+    ========================================================== -->
+
+    <header>
+
+        <div class="container">
+
+            <nav>
+
+                <a href="#inicio" class="logo">
+
+                    <span class="logo-icon">AI</span>
+
+                    <span>
+                        IA & Educación<br>
+                        <small>El Salvador</small>
+                    </span>
+
+                </a>
+
+                <button class="menu-btn" onclick="mostrarMenu()">
+                    ☰
+                </button>
+
+                <ul class="menu" id="menu">
+
+                    <li>
+                        <a href="#inicio">Inicio</a>
+                    </li>
+
+                    <li>
+                        <a href="#importancia">Importancia</a>
+                    </li>
+
+                    <li>
+                        <a href="#salvador">El Salvador</a>
+                    </li>
+
+                    <li>
+                        <a href="#legal">Marco legal</a>
+                    </li>
+
+                    <li>
+                        <a href="#video">Video</a>
+                    </li>
+
+                    <li>
+                        <a href="#fuentes">Fuentes</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <span class="badge">
+                        EDUCACIÓN • INNOVACIÓN • TECNOLOGÍA
+                    </span>
+
+                    <h1>
+                        Inteligencia Artificial
+                        <strong>para transformar la educación</strong>
+                    </h1>
+
+                    <p>
+                        La inteligencia artificial está generando nuevas
+                        posibilidades para enseñar, aprender, investigar
+                        y desarrollar competencias digitales. En El Salvador,
+                        este proceso se relaciona con la transformación
+                        curricular y la modernización tecnológica del sistema
+                        educativo.
+                    </p>
+
+                    <div class="buttons">
+
+                        <a href="#importancia" class="btn btn-primary">
+                            Explorar contenido
+                        </a>
+
+                        <a href="#fuentes" class="btn btn-light">
+                            Consultar fuentes oficiales
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ESTADÍSTICAS / CONTEXTO
+        ====================================================== -->
+
+        <div class="stats">
+
+            <div class="container">
+
+                <div class="stats-grid">
+
+                    <div class="stat">
+
+                        <strong>2025</strong>
+
+                        <span>
+                            Año en que MINEDUCYT incorporó
+                            Ciencias de la Computación en
+                            bachillerato general público.
+                        </span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>100%</strong>
+
+                        <span>
+                            Meta planteada por el programa
+                            Enlaces con la Educación para
+                            universalizar recursos tecnológicos.
+                        </span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>2026</strong>
+
+                        <span>
+                            Continúan iniciativas oficiales
+                            de modernización y transformación
+                            digital educativa.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             IMPORTANCIA
+        ====================================================== -->
+
+        <section id="importancia">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>¿Por qué es importante?</span>
+
+                    <h2>
+                        La IA como herramienta educativa
+                    </h2>
+
+                    <p>
+                        La inteligencia artificial puede complementar
+                        el trabajo docente y favorecer experiencias
+                        educativas más personalizadas, siempre que
+                        se utilice de manera crítica, responsable y
+                        alineada con los objetivos pedagógicos.
+                    </p>
+
+                </div>
+
+
+                <div class="cards">
+
+                    <article class="card">
+
+                        <div class="card-icon">🎯</div>
+
+                        <h3>Aprendizaje personalizado</h3>
+
+                        <p>
+                            Las herramientas de IA pueden ayudar a
+                            adaptar explicaciones, ejercicios y
+                            materiales a diferentes necesidades
+                            de aprendizaje.
+                        </p>
+
+                    </article>
+
+
+                    <article class="card">
+
+                        <div class="card-icon">👨‍🏫</div>
+
+                        <h3>Apoyo al docente</h3>
+
+                        <p>
+                            Puede servir como apoyo para elaborar
+                            materiales, generar ideas de actividades,
+                            organizar información y explorar nuevas
+                            estrategias didácticas.
+                        </p>
+
+                    </article>
+
+
+                    <article class="card">
+
+                        <div class="card-icon">🧠</div>
+
+                        <h3>Pensamiento crítico</h3>
+
+                        <p>
+                            El uso educativo de IA debe impulsar la
+                            capacidad de verificar información,
+                            identificar errores, reconocer sesgos
+                            y construir conocimiento propio.
+                        </p>
+
+                    </article>
+
+
+                    <article class="card">
+
+                        <div class="card-icon">💡</div>
+
+                        <h3>Innovación</h3>
+
+                        <p>
+                            Facilita la exploración de nuevas formas
+                            de resolver problemas y puede fortalecer
+                            la creatividad y la innovación tecnológica.
+                        </p>
+
+                    </article>
+
+
+                    <article class="card">
+
+                        <div class="card-icon">🌐</div>
+
+                        <h3>Competencias digitales</h3>
+
+                        <p>
+                            La alfabetización tecnológica resulta
+                            cada vez más importante para la formación
+                            académica y la participación responsable
+                            en la sociedad digital.
+                        </p>
+
+                    </article>
+
+
+                    <article class="card">
+
+                        <div class="card-icon">🚀</div>
+
+                        <h3>Preparación para el futuro</h3>
+
+                        <p>
+                            La educación puede preparar a los jóvenes
+                            para escenarios profesionales donde las
+                            tecnologías digitales tendrán un papel
+                            cada vez más importante.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EL SALVADOR
+        ====================================================== -->
+
+        <section class="contexto" id="salvador">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Contexto nacional</span>
+
+                    <h2>
+                        Inteligencia artificial y transformación
+                        educativa en El Salvador
+                    </h2>
+
+                    <p>
+                        La IA debe entenderse dentro de un proceso
+                        más amplio de transformación digital educativa.
+                    </p>
+
+                </div>
+
+
+                <div class="contexto-grid">
+
+                    <div class="contexto-img">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85"
+                            alt="Estudiantes utilizando tecnología educativa">
+
+                    </div>
+
+
+                    <div class="texto-contexto">
+
+                        <h3>
+                            Un sistema educativo que incorpora tecnología
+                        </h3>
+
+                        <p>
+                            El Ministerio de Educación, Ciencia y Tecnología
+                            ha desarrollado diferentes iniciativas relacionadas
+                            con la incorporación de tecnología en la educación
+                            salvadoreña.
+                        </p>
+
+                        <p>
+                            El programa <strong>Enlaces con la Educación</strong>
+                            plantea la universalización del acceso a recursos
+                            tecnológicos para docentes y estudiantes como
+                            elemento transversal para favorecer aprendizajes
+                            significativos.
+                        </p>
+
+                        <p>
+                            Además, desde 2025 se incorporó la asignatura
+                            <strong>Ciencias de la Computación</strong> en los
+                            bachilleratos generales del sector público,
+                            con énfasis en pensamiento computacional,
+                            talento tecnológico e innovación.
+                        </p>
+
+                        <ul class="check-list">
+
+                            <li>
+                                Desarrollo del pensamiento computacional.
+                            </li>
+
+                            <li>
+                                Formación de ciudadanos digitales.
+                            </li>
+
+                            <li>
+                                Fortalecimiento de competencias tecnológicas.
+                            </li>
+
+                            <li>
+                                Innovación y resolución de problemas.
+                            </li>
+
+                            <li>
+                                Modernización del sistema educativo.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             IA EN LA EDUCACIÓN
+        ====================================================== -->
+
+        <section class="ia-section">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Aplicaciones educativas</span>
+
+                    <h2>
+                        ¿Cómo puede utilizarse la IA?
+                    </h2>
+
+                    <p>
+                        La inteligencia artificial debe funcionar como
+                        herramienta de apoyo al proceso educativo,
+                        no como sustituto del docente ni del esfuerzo
+                        intelectual del estudiante.
+                    </p>
+
+                </div>
+
+
+                <div class="ia-grid">
+
+                    <article class="ia-item">
+
+                        <h3>01. Tutoría y explicación</h3>
+
+                        <p>
+                            Puede generar explicaciones alternativas,
+                            ejemplos y ejercicios para apoyar la
+                            comprensión de determinados contenidos.
+                        </p>
+
+                    </article>
+
+
+                    <article class="ia-item">
+
+                        <h3>02. Creación de materiales</h3>
+
+                        <p>
+                            Puede apoyar al docente en la preparación
+                            inicial de cuestionarios, actividades,
+                            esquemas y materiales didácticos.
+                        </p>
+
+                    </article>
+
+
+                    <article class="ia-item">
+
+                        <h3>03. Investigación</h3>
+
+                        <p>
+                            Puede ayudar a organizar información y
+                            formular preguntas de investigación,
+                            siempre verificando la exactitud de las
+                            respuestas obtenidas.
+                        </p>
+
+                    </article>
+
+
+                    <article class="ia-item">
+
+                        <h3>04. Programación</h3>
+
+                        <p>
+                            Puede utilizarse como apoyo para aprender
+                            conceptos de programación y desarrollar
+                            soluciones tecnológicas.
+                        </p>
+
+                    </article>
+
+
+                    <article class="ia-item">
+
+                        <h3>05. Inclusión</h3>
+
+                        <p>
+                            Algunas herramientas digitales pueden
+                            facilitar el acceso a contenidos mediante
+                            diferentes formatos y formas de interacción.
+                        </p>
+
+                    </article>
+
+
+                    <article class="ia-item">
+
+                        <h3>06. Evaluación formativa</h3>
+
+                        <p>
+                            Puede ayudar a generar retroalimentación
+                            preliminar, aunque la evaluación educativa
+                            requiere criterio y supervisión docente.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             MARCO LEGAL
+        ====================================================== -->
+
+        <section id="legal">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Normativa salvadoreña</span>
+
+                    <h2>
+                        Tecnología, educación y responsabilidad
+                    </h2>
+
+                    <p>
+                        La implementación de tecnologías educativas
+                        debe respetar el marco jurídico vigente y
+                        los derechos de estudiantes, docentes y
+                        demás integrantes de la comunidad educativa.
+                    </p>
+
+                </div>
+
+
+                <div class="legal-grid">
+
+                    <article class="legal">
+
+                        <h3>
+                            Ley General de Educación
+                        </h3>
+
+                        <p>
+                            Establece el marco general de la educación
+                            nacional y señala que la educación es un
+                            proceso de formación permanente e integral
+                            de la persona humana.
+                        </p>
+
+                        <a
+                            href="https://www.asamblea.gob.sv/leyes-y-decretos/busqueda-decretos"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar Asamblea Legislativa →
+                        </a>
+
+                    </article>
+
+
+                    <article class="legal">
+
+                        <h3>
+                            Ley de Protección de Datos Personales
+                        </h3>
+
+                        <p>
+                            El uso de sistemas digitales e inteligencia
+                            artificial puede involucrar información
+                            personal. Su tratamiento debe realizarse
+                            conforme a las disposiciones legales
+                            aplicables.
+                        </p>
+
+                        <a
+                            href="https://www.asamblea.gob.sv/leyes-y-decretos/decretos-por-anios/2024/0"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar Decreto 144 →
+                        </a>
+
+                    </article>
+
+
+                    <article class="legal">
+
+                        <h3>
+                            Ciberseguridad y seguridad de la información
+                        </h3>
+
+                        <p>
+                            La utilización de plataformas digitales
+                            educativas también requiere considerar
+                            medidas de seguridad y protección de la
+                            información.
+                        </p>
+
+                        <a
+                            href="https://www.asamblea.gob.sv/leyes-y-decretos/decretos-por-anios/2024/0"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar Decreto 143 →
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             VIDEO
+        ====================================================== -->
+
+        <section class="video-section" id="video">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Recurso audiovisual</span>
+
+                    <h2>
+                        Educación y tecnología
+                    </h2>
+
+                    <p>
+                        Espacio audiovisual procedente del portal oficial
+                        del Ministerio de Educación, Ciencia y Tecnología.
+                    </p>
+
+                </div>
+
+
+                <div class="video-container">
+
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=playlist&list=PLYQldixb8aT5P9zl8g_fhDX57z95hKbx1"
+                        title="Videos del Ministerio de Educación de El Salvador"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                <p class="video-caption">
+                    Reproductor de contenidos audiovisuales publicados
+                    en el portal oficial de MINEDUCYT.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             USO RESPONSABLE
+        ====================================================== -->
+
+        <section class="responsable">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Uso responsable</span>
+
+                    <h2>
+                        Principios para utilizar IA en el aula
+                    </h2>
+
+                    <p>
+                        Una integración educativa adecuada requiere
+                        acompañamiento humano, transparencia y
+                        pensamiento crítico.
+                    </p>
+
+                </div>
+
+
+                <div class="responsable-grid">
+
+                    <article class="principio">
+
+                        <div class="numero">1</div>
+
+                        <h3>Verificar</h3>
+
+                        <p>
+                            No asumir que una respuesta generada
+                            por IA es automáticamente correcta.
+                        </p>
+
+                    </article>
+
+
+                    <article class="principio">
+
+                        <div class="numero">2</div>
+
+                        <h3>Proteger</h3>
+
+                        <p>
+                            Evitar introducir datos personales o
+                            información sensible en herramientas
+                            sin autorización.
+                        </p>
+
+                    </article>
+
+
+                    <article class="principio">
+
+                        <div class="numero">3</div>
+
+                        <h3>Declarar</h3>
+
+                        <p>
+                            Indicar cuándo y cómo se utilizó una
+                            herramienta de inteligencia artificial
+                            como apoyo académico.
+                        </p>
+
+                    </article>
+
+
+                    <article class="principio">
+
+                        <div class="numero">4</div>
+
+                        <h3>Pensar</h3>
+
+                        <p>
+                            Utilizar la tecnología para fortalecer
+                            el aprendizaje, no para reemplazar el
+                            razonamiento del estudiante.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FUENTES CONFIABLES
+        ====================================================== -->
+
+        <section class="fuentes" id="fuentes">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>Referencias</span>
+
+                    <h2>
+                        Fuentes confiables
+                    </h2>
+
+                    <p>
+                        La información principal de este sitio se
+                        fundamenta en instituciones oficiales y
+                        organismos educativos reconocidos.
+                    </p>
+
+                </div>
+
+
+                <div class="source-list">
+
+                    <article class="source">
+
+                        <h3>
+                            Ministerio de Educación, Ciencia y Tecnología
+                            — MINEDUCYT
+                        </h3>
+
+                        <p>
+                            Portal institucional, programas educativos,
+                            transformación digital y recursos educativos.
+                        </p>
+
+                        <a
+                            href="https://www.mined.gob.sv/"
+                            target="_blank"
+                            rel="noopener">
+                            Visitar sitio oficial →
+                        </a>
+
+                    </article>
+
+
+                    <article class="source">
+
+                        <h3>
+                            MINEDUCYT — Ciencias de la Computación
+                        </h3>
+
+                        <p>
+                            Información oficial sobre la incorporación
+                            de Ciencias de la Computación en bachillerato
+                            general del sector público desde 2025.
+                        </p>
+
+                        <a
+                            href="https://www.mined.gob.sv/activa-piensa-y-actua/"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar información →
+                        </a>
+
+                    </article>
+
+
+                    <article class="source">
+
+                        <h3>
+                            MINEDUCYT — Enlaces con la Educación
+                        </h3>
+
+                        <p>
+                            Programa de acceso universal a tecnologías
+                            educativas para docentes y estudiantes.
+                        </p>
+
+                        <a
+                            href="https://www.mined.gob.sv/programas/programa-acceso-universal-a-las-tecnologias-educativas-conocido-como-enlaces-con-la-educacion/"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar programa →
+                        </a>
+
+                    </article>
+
+
+                    <article class="source">
+
+                        <h3>
+                            Asamblea Legislativa de El Salvador
+                        </h3>
+
+                        <p>
+                            Buscador oficial de leyes y decretos de
+                            la República de El Salvador.
+                        </p>
+
+                        <a
+                            href="https://www.asamblea.gob.sv/leyes-y-decretos/busqueda-decretos"
+                            target="_blank"
+                            rel="noopener">
+                            Consultar legislación →
+                        </a>
+
+                    </article>
+
+
+                    <article class="source">
+
+                        <h3>
+                            UNESCO — Inteligencia Artificial y educación
+                        </h3>
+
+                        <p>
+                            Referencia internacional para promover
+                            un uso responsable, crítico y pedagógico
+                            de la inteligencia artificial.
+                        </p>
+
+                        <a
+                            href="https://www.unesco.org/"
+                            target="_blank"
+                            rel="noopener">
+                            Visitar UNESCO →
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <h2>
+                    El futuro de la educación también se construye hoy
+                </h2>
+
+                <p>
+                    La inteligencia artificial puede convertirse en
+                    una herramienta para fortalecer la educación
+                    salvadoreña cuando se combina con docentes
+                    preparados, pensamiento crítico, innovación,
+                    infraestructura tecnológica y protección de
+                    los derechos de los estudiantes.
+                </p>
+
+                <a href="#inicio" class="btn btn-light">
+                    Volver al inicio ↑
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h3>
+                        IA & Educación — El Salvador
+                    </h3>
+
+                    <p>
+                        Sitio educativo desarrollado para presentar
+                        la importancia de la inteligencia artificial
+                        dentro del proceso de transformación digital
+                        de la educación salvadoreña.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Secciones</h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="#importancia">Importancia</a>
+                        </li>
+
+                        <li>
+                            <a href="#salvador">El Salvador</a>
+                        </li>
+
+                        <li>
+                            <a href="#legal">Marco legal</a>
+                        </li>
+
+                        <li>
+                            <a href="#video">Video</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Instituciones</h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="https://www.mined.gob.sv/"
+                               target="_blank"
+                               rel="noopener">
+                                MINEDUCYT
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.asamblea.gob.sv/"
+                               target="_blank"
+                               rel="noopener">
+                                Asamblea Legislativa
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.unesco.org/"
+                               target="_blank"
+                               rel="noopener">
+                                UNESCO
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 — Proyecto educativo sobre Inteligencia
+                Artificial y Educación en El Salvador.
+
+                <br>
+
+                <small>
+                    Las referencias institucionales corresponden
+                    a las fuentes enlazadas en la sección de referencias.
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        function mostrarMenu() {
+
+            const menu = document.getElementById("menu");
+
+            menu.classList.toggle("activo");
+
+        }
+
+
+        // Cerrar el menú al seleccionar una sección
+        document.querySelectorAll(".menu a").forEach(function(enlace) {
+
+            enlace.addEventListener("click", function() {
+
+                document.getElementById("menu")
+                    .classList.remove("activo");
+
+            });
+
+        });
+
+
+        // Animación de aparición al hacer scroll
+        const elementos = document.querySelectorAll(".card, .legal, .ia-item, .principio, .source");
+
+        const observer = new IntersectionObserver(
+
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("animar");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+        elementos.forEach(function(elemento) {
+
+            observer.observe(elemento);
+
+        });
+
+    </script>
+
+</body>
+</html>
